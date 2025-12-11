@@ -498,30 +498,25 @@ function findAllowedParent(object) {
   return null;
 }
 
-// 相机移动到模型附近
+
 function moveCameraToModel(modelObject) {
   if (cameraAnimating) {
-    // 如果正在动画中，不执行新的动画
+   
     return;
   }
-
   cameraAnimating = true;
   currentHoveredModel = modelObject;
 
-  // 根据模型name获取对应的锚点索引
   const modelIndex = allowedNames.indexOf(modelObject.name);
   if (modelIndex === -1 || modelIndex >= aimPointList.length) {
     console.warn(`Model ${modelObject.name} not found in allowed names or no corresponding aim point`);
     cameraAnimating = false;
     return;
   }
-
-  // 获取对应的锚点坐标
   const targetAimPoint = aimPointList[modelIndex];
   const targetCameraPosition = targetAimPoint.cameraPos;
   const targetControlsPosition = targetAimPoint.controlsTar;
 
-  // 使用gsap动画移动相机和控制器
   cameraAnimation = gsap.to(camera.position, {
     x: targetCameraPosition.x,
     y: targetCameraPosition.y,
@@ -542,7 +537,6 @@ function moveCameraToModel(modelObject) {
     onComplete: () => {
       cameraAnimating = false;
       console.log("Camera animation completed, model:", currentHoveredModel?.name);
-      // 动画完成后，不再立即检查，而是在鼠标移动事件中延迟检查
     },
   });
 }
@@ -550,7 +544,6 @@ function moveCameraToModel(modelObject) {
 // 相机返回初始位置
 function resetCamera() {
   if (cameraAnimating) {
-    // 如果正在动画中，不执行新的动画
     return;
   }
 

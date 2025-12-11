@@ -653,10 +653,9 @@ export default class InfiniteGrid {
   }
 
   createDetailPanel() {
-    // Get hero section
+
     this.heroSection = document.querySelector("#hero");
 
-    // Create detail panel (initially off-screen to the right)
     this.detailPanel = document.createElement("div");
     this.detailPanel.className = "detail-panel";
     this.detailPanel.style.cssText = `
@@ -671,8 +670,6 @@ export default class InfiniteGrid {
       box-sizing: border-box;
       overflow: auto;
     `;
-
-    // Detail text - positioned at top left
     this.detailText = document.createElement("p");
     this.detailText.className = "detail-text";
     this.detailText.style.cssText = `
@@ -687,7 +684,7 @@ export default class InfiniteGrid {
       opacity: 0;
     `;
 
-    // Center content container - for item and caption (left-right layout)
+  
     this.detailCenterContent = document.createElement("div");
     this.detailCenterContent.className = "detail-center-content";
     this.detailCenterContent.style.cssText = `
@@ -762,7 +759,7 @@ export default class InfiniteGrid {
 
     this.closeButton.addEventListener("click", this.onCloseButtonClick);
 
-    // Add panel mouse enter/leave listeners
+
     this.detailPanel.addEventListener("mouseenter", () => {
       if (this.isDetailOpen) {
         this.closeButton.style.display = "none";
@@ -777,7 +774,6 @@ export default class InfiniteGrid {
   }
 
   onItemClick(itemData) {
-    // Prevent clicks during animation or when detail is already open
     if (this.isDetailOpen || this.isAnimating) return;
 
     this.isAnimating = true;
@@ -785,12 +781,11 @@ export default class InfiniteGrid {
     this.isDetailOpen = true;
     this.activeItem = itemData;
 
-    // 当打开详情时，将背景视频静音
     if (this.videoBg) {
       this.videoBg.volume = 0;
     }
 
-    // Store original position and state
+
     const itemRect = itemData.wrapper.getBoundingClientRect();
     this.activeItemOriginalState = {
       x: itemRect.left,
@@ -802,10 +797,10 @@ export default class InfiniteGrid {
       scrollY: this.scroll.target.y,
     };
 
-    // Disable scrolling during animation
+
     this.isDragging = false;
 
-    // Get the actual element to clone (img/video/canvas)
+  
     let elementToAnimate = null;
     let elementRect = null;
     let shouldClone = true;
@@ -820,11 +815,11 @@ export default class InfiniteGrid {
       elementRect = itemData.video.getBoundingClientRect();
       isVideoType = true;
     } else if (itemData.modelInfo && itemData.modelInfo.renderer) {
-      // For model, move the original canvas (don't clone)
+
       elementToAnimate = itemData.modelInfo.renderer.domElement;
       elementRect = elementToAnimate.getBoundingClientRect();
       isModelType = true;
-      shouldClone = false; // Don't clone canvas, move the original
+      shouldClone = false; 
     }
 
     if (!elementToAnimate || !elementRect) {

@@ -30,18 +30,18 @@ export default class Index {
       {
         type: "image",
         detail:
-          "lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptates.",
+          "Day 17/100: Drawing",
         src: "/static/img/page1/image-1.jpg",
         caption:
-          "30 knots <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2021",
+          "Drawing of my friends and I climbing at Vital Climbing Gym Brooklyn, NY",
       },
       {
         type: "image",
         detail:
-          "lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptates.",
+          "Day 26/100: Graphic Design",
         src: "/static/img/page1/image-2.JPG",
         caption:
-          "Sad Mis-Step <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2024",
+          "A V3-4 Boulder Problem at Vital Climbing Gym Brooklyn, NY",
       },
       {
         type: "image",

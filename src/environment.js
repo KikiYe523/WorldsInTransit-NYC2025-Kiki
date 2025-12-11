@@ -3,7 +3,7 @@ import { EquirectangularReflectionMapping } from 'three'
 
 export function HDRI() {
 	const rgbeLoader = new HDRLoader()
-	const hdrMap = rgbeLoader.load('hdri4.hdr', (envMap) => {
+	const hdrMap = rgbeLoader.load('hdri.hdr', (envMap) => {
 		envMap.mapping = EquirectangularReflectionMapping
 		return envMap
 	})

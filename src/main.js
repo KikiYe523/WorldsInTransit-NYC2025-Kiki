@@ -50,7 +50,7 @@ const textOverlay2 = document.createElement("div");
 textOverlay2.className = "text-overlay2";
 textOverlay2.innerHTML = `
   <div class="text-content2">
-    <a href="https://www.instagram.com/kiki100nyc/" target="_blank" class="text-line-3">see more at @kiki100nyc</a>
+    <a href="https://www.instagram.com/kiki100nyc/" target="_blank" class="text-line-3">view more at @kiki100nyc</a>
   </div>
 `;
 videoContainer.appendChild(textOverlay2);
@@ -794,3 +794,4 @@ window.addEventListener("dblclick", (event) => {
   console.log(camera.position);
   console.log(controls.target);
 });
+

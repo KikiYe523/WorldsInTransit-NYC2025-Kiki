@@ -581,11 +581,6 @@ export default class InfiniteGrid {
       
       
       
-      
-      
-      
-      
-      
     });
 
     

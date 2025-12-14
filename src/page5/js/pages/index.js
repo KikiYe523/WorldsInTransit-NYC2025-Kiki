@@ -7,28 +7,9 @@ export default class Index {
     window.addEventListener("resize", this.resize.bind(this));
     this.resize();
 
-    // this.sources = [
-    //   {src: '../../static/img/image-1.jpg', caption: '30 knots <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2021'},
-    //   {src: '../../static/img/image-2.jpg', caption: 'Sad Mis-Step <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2024'},
-    //   {src: '../../static/img/image-3.jpg', caption: 'Mini Orange <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2014'},
-    //   {src: '../../static/img/image-4.jpg', caption: 'After Storm <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2022'},
-    //   {src: '../../static/img/image-5.jpg', caption: 'Untitled <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2016'},
-    //   {src: '../../static/img/image-6.jpg', caption: 'Toilet Paper <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2022'},
-    //   {src: '../../static/img/image-7.jpg', caption: 'Cocoa Eggplant Tomato <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2025'},
-    //   {src: '../../static/img/image-8.jpg', caption: 'Toilet Paper <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2022'},
-    //   {src: '../../static/img/image-9.jpg', caption: 'Production Fun Fact (Eggs) <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2024'},
-    // ];
-    // this.data = [
-    //   {x: 71, y: 58, w: 400, h: 270},
-    //   {x: 211, y: 255, w: 540, h: 360},
-    //   {x: 631, y: 158, w: 400, h: 270},
-    //   {x: 1191, y: 245, w: 260, h: 195},
-    //   {x: 351, y: 687, w: 260, h: 290},
-    //   {x: 751, y: 824, w: 205, h: 154},
-    //   {x: 911, y: 540, w: 260, h: 350},
-    //   {x: 1051, y: 803, w: 400, h: 300},
-    //   {x: 71, y: 922, w: 350, h: 260},
-    // ]
+    
+    
+    
     this.sources = [
       {
         type: "model",
@@ -177,17 +158,17 @@ export default class Index {
       { x: 322, y: 1130, w: 300, h: 205 },
       { x: 2221, y: 1130, w: 300, h: 205 },
     ];
-    // 获取id为hero的元素，设置背景为一段视频src\static\img\page5\bg1.MP4
-    // const hero = document.querySelector("#hero");
-    // hero.style.background = `url('../../static/img/page5/bg1.MP4') no-repeat center center`;
-    // hero.style.backgroundSize = "cover";
-    // hero.style.backgroundPosition = "center";
-    // hero.style.backgroundRepeat = "no-repeat";
-    // hero.style.backgroundAttachment = "fixed";
-    // hero.style.backgroundBlendMode = "multiply";
-    // hero.style.backgroundOpacity = "0.5";
-    // hero.style.backgroundFilter = "blur(10px)";
-    // hero.style.backgroundBlur = "10px";
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     new InfiniteGrid({
       el: document.querySelector("#images"),
       sources: this.sources,
@@ -195,7 +176,7 @@ export default class Index {
       originalSize: { w: 2560, h: 1440 },
     });
 
-    // Setup back button
+    
     this.setupBackButton();
   }
 
@@ -204,11 +185,11 @@ export default class Index {
     if (!backButton) return;
 
     backButton.addEventListener("click", () => {
-      // Try to find the main page tab by checking window.opener or localStorage
+      
       const mainPageUrl = window.location.origin + "/src/main.js";
       const mainPageHtmlUrl = window.location.origin + "/index.html";
 
-      // First, try to focus on the opener window if it exists and is not closed
+      
       if (window.opener && !window.opener.closed) {
         try {
           window.opener.focus();
@@ -219,11 +200,11 @@ export default class Index {
         }
       }
 
-      // If opener doesn't exist or is closed, try to open the main page
-      // Store a flag in sessionStorage so main page knows it was opened from a sub-page
+      
+      
       sessionStorage.setItem("returnedFromSubPage", "true");
 
-      // Open main page in current tab
+      
       window.location.href = mainPageHtmlUrl;
     });
   }

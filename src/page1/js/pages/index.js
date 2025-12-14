@@ -7,17 +7,6 @@ export default class Index {
     window.addEventListener("resize", this.resize.bind(this));
     this.resize();
 
-    // this.sources = [
-    //   {
-    //     type: "model",
-    //     src: "/model/cat.glb",
-    //     detail:
-    //       "lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, voluptates.",
-    //     caption:
-    //       "Production Fun Fact (Eggs) <br>12 x 16 inch C type hand print <br>Edition of 1 Plus an additional artist Proof <br>2024",
-    //   },
-    // ];
-    // this.data = [{ x: 0, y: 280, w: 400, h: 270 }];
     this.sources = [
       {
         type: "model",
@@ -148,17 +137,8 @@ export default class Index {
       { x: 1311, y: 23, w: 350, h: 260 },
       { x: 1711, y: 922, w: 280, h: 360 },
     ];
-    // 获取id为hero的元素，设置背景为一段视频src\static\img\page1\bg1.MP4
-    // const hero = document.querySelector("#hero");
-    // hero.style.background = `url('../../static/img/page1/bg1.MP4') no-repeat center center`;
-    // hero.style.backgroundSize = "cover";
-    // hero.style.backgroundPosition = "center";
-    // hero.style.backgroundRepeat = "no-repeat";
-    // hero.style.backgroundAttachment = "fixed";
-    // hero.style.backgroundBlendMode = "multiply";
-    // hero.style.backgroundOpacity = "0.5";
-    // hero.style.backgroundFilter = "blur(10px)";
-    // hero.style.backgroundBlur = "10px";
+    
+    
     new InfiniteGrid({
       el: document.querySelector("#images"),
       sources: this.sources,
@@ -166,7 +146,7 @@ export default class Index {
       originalSize: { w: 2560, h: 1440 },
     });
 
-    // Setup back button
+
     this.setupBackButton();
   }
 
@@ -175,11 +155,11 @@ export default class Index {
     if (!backButton) return;
 
     backButton.addEventListener("click", () => {
-      // Try to find the main page tab by checking window.opener or localStorage
+    
       const mainPageUrl = window.location.origin + "/src/main.js";
       const mainPageHtmlUrl = window.location.origin + "/index.html";
 
-      // First, try to focus on the opener window if it exists and is not closed
+    
       if (window.opener && !window.opener.closed) {
         try {
           window.opener.focus();
@@ -190,11 +170,10 @@ export default class Index {
         }
       }
 
-      // If opener doesn't exist or is closed, try to open the main page
-      // Store a flag in sessionStorage so main page knows it was opened from a sub-page
+    
       sessionStorage.setItem("returnedFromSubPage", "true");
 
-      // Open main page in current tab
+      
       window.location.href = mainPageHtmlUrl;
     });
   }

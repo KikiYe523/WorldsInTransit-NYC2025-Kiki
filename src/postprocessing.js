@@ -10,7 +10,7 @@ import { Vector2 } from 'three'
 import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass'
 
 export function postprocessing(scene, camera, renderer) {
-	//effect composer composes our effects
+	
 	const composer = new EffectComposer(renderer)
 	composer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 	composer.setSize(window.innerWidth, window.innerHeight)
@@ -18,7 +18,7 @@ export function postprocessing(scene, camera, renderer) {
 	const renderPass = new RenderPass(scene, camera)
 	composer.addPass(renderPass)
 
-	//设置辉光颜色为白色
+	
 	const bloomPass = new UnrealBloomPass()
 	bloomPass.strength = 0.35
 	bloomPass.radius = 1.0;
@@ -30,23 +30,23 @@ export function postprocessing(scene, camera, renderer) {
 	const pixelPass = new RenderPixelatedPass(6, scene, camera)
 	pixelPass.pixelSize = 12
 	pixelPass.normalEdgeStrength = 2
-	// composer.addPass(pixelPass)
+	
 
 	const afterPass = new AfterimagePass()
 	afterPass.uniforms.damp.value = 0.99
 	afterPass.damp = 0
-	// composer.addPass(afterPass)
+	
 
 	const glitchPass = new GlitchPass()
 	glitchPass.enabled = true
-	// glitchPass.goWild = true
-	// composer.addPass(glitchPass)
-	// const outlinePass = new OutlinePass(
-	// 	new Vector2(window.innerWidth, window.innerHeight),
-	// 	scene,
-	// 	camera
-	// )
-	// composer.addPass(outlinePass)
+	
+	
+	
+	
+	
+	
+	
+	
 
 	return {
 		composer: composer,

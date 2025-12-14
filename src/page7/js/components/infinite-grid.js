@@ -4,7 +4,6 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 gsap.registerPlugin(SplitText);
-// import bg from "../../../static/img/page7/bg7.mp4";
 export default class InfiniteGrid {
   constructor({ el, sources, data, originalSize }) {
     this.$container = el;
@@ -32,14 +31,13 @@ export default class InfiniteGrid {
     this.items = [];
     this.modelItems = [];
 
-    // Detail panel state
     this.detailPanel = null;
     this.closeButton = null;
     this.isDetailOpen = false;
     this.activeItem = null;
     this.activeItemOriginalState = null;
-    this.isAnimating = false; // Animation lock to prevent rapid clicks
-    this.textAnimations = null; // Store text animations for cleanup
+    this.isAnimating = false; 
+    this.textAnimations = null; 
 
     this.onResize = this.onResize.bind(this);
     this.onWheel = this.onWheel.bind(this);
@@ -63,7 +61,7 @@ export default class InfiniteGrid {
       });
     });
 
-    // 创建视频背景
+
     this.createVideoBackground();
 
     this.onResize();
@@ -73,10 +71,7 @@ export default class InfiniteGrid {
     this.createDetailPanel();
   }
 
-  /**
-   * 为某个容器创建 3D 模型渲染（model 类型元素）
-   * src 建议使用 public 下的路径，例如：/model/cat.glb
-   */
+
   createModelInItem(container, src) {
     const width = container.clientWidth || 300;
     const height = container.clientHeight || 300;
@@ -89,16 +84,14 @@ export default class InfiniteGrid {
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
-      alpha: true, // 暂时使用不透明背景，方便观察模型
+      alpha: true, 
     });
     renderer.setSize(width, height);
     renderer.setPixelRatio(window.devicePixelRatio);
-    // 不透明深色背景，先确保模型光照与轮廓清晰
-    // renderer.setClearColor(0x000000, 1);
+    
 
     container.appendChild(renderer.domElement);
 
-    // 轨道控制器，方便交互查看模型
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
@@ -106,24 +99,22 @@ export default class InfiniteGrid {
     controls.minDistance = 1;
     controls.maxDistance = 10;
 
-    // 顶部环境光，稍微偏蓝/灰，柔和整体亮度
+
     const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 1.5);
     scene.add(hemiLight);
 
-    // 主方向光，提供清晰的高光和阴影
+
     const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
     dirLight.position.set(2, 5, 5);
     dirLight.castShadow = false;
     scene.add(dirLight);
 
-    // 轻微的背光，避免完全黑面
+
     const backLight = new THREE.DirectionalLight(0xffffff, 0.4);
     backLight.position.set(-3, -2, -3);
     scene.add(backLight);
 
-    // 坐标轴辅助器（如需调试可再次开启）
-    // const axesHelper = new THREE.AxesHelper(1);
-    // scene.add(axesHelper);
+
 
     const modelInfo = {
       scene,
@@ -143,28 +134,28 @@ export default class InfiniteGrid {
         console.log("[InfiniteGrid] model loaded:", src);
         const model = gltf.scene;
 
-        // 把模型包装到一个 pivot 组里，确保 pivot 的原点就是模型包围盒中心
+  
         const pivot = new THREE.Group();
         scene.add(pivot);
         pivot.add(model);
 
-        // 以包围盒中心为基准，将模型中心对齐到 pivot 原点 (0,0,0)
+
         const box = new THREE.Box3().setFromObject(model);
         const center = new THREE.Vector3();
         box.getCenter(center);
-        model.position.sub(center); // 模型几何中心移到 pivot (0,0,0)
+        model.position.sub(center); 
 
-        // 重新根据居中后的模型计算尺寸并按视锥体大小等比缩放
+  
         const size = new THREE.Vector3();
         box.getSize(size);
         const maxSize = Math.max(size.x, size.y, size.z);
         const dist = camera.position.length();
         const fov = (camera.fov * Math.PI) / 180;
         const targetSize = Math.tan(fov / 2) * dist * 2;
-        const scale = (targetSize * 0.6) / maxSize; // 0.6 留点边距
+        const scale = (targetSize * 0.6) / maxSize; 
         pivot.scale.setScalar(scale);
 
-        // 确保 pivot 本身就在 (0,0,0)
+
         pivot.position.set(0, 0, 0);
 
         modelInfo.model = pivot;
@@ -179,7 +170,7 @@ export default class InfiniteGrid {
   }
 
   createVideoBackground() {
-    // 创建视频元素
+
     this.videoBg = document.createElement("video");
     this.videoBg.src = `${import.meta.env.VITE_MODEL_PATH_PREFIX}/bg/bg7.mp4`;
     this.videoBg.className = "hero-background-video";
@@ -188,9 +179,9 @@ export default class InfiniteGrid {
     this.videoBg.muted = false;
     this.videoBg.playsInline = true;
     this.videoBg.preload = "auto";
-    this.videoBg.volume = 0.3; // 设置音量为30%
+    this.videoBg.volume = 0.3; 
 
-    // 将视频添加到容器的最前面（作为背景层）
+
     this.$container.insertBefore(this.videoBg, this.$container.firstChild);
   }
 
@@ -228,7 +219,7 @@ export default class InfiniteGrid {
     this.winW = window.innerWidth;
     this.winH = window.innerHeight;
 
-    // 使用原始尺寸，不进行缩放
+    
     this.tileSize = {
       w: this.originalSize.w,
       h: this.originalSize.h,
@@ -238,22 +229,22 @@ export default class InfiniteGrid {
     this.scroll.target = { x: 0, y: 0 };
     this.scroll.last = { x: 0, y: 0 };
 
-    // 保存视频背景元素（如果存在）
+    
     const videoBg = this.$container.querySelector(".hero-background-video");
     this.$container.innerHTML = "";
 
-    // 重新添加视频背景
+    
     if (videoBg) {
       this.$container.insertBefore(videoBg, this.$container.firstChild);
     } else if (this.videoBg) {
       this.$container.insertBefore(this.videoBg, this.$container.firstChild);
     }
 
-    // 工具函数：把源码里相对路径（如 "../../static/img/...") 转成运行时可访问路径
+    
     const resolveAssetSrc = (src) => {
       if (typeof src !== "string") return src;
-      // 你的源数据目前是 "../../static/img/page1/xxx"
-      // 页面实际 URL 形如 "/src/page1/index.html"，所以需要补上 "/src"
+      
+      
       if (src.startsWith("../../static/")) {
         return src.replace("../../", "/src/");
       }
@@ -261,10 +252,10 @@ export default class InfiniteGrid {
     };
 
     const baseItems = this.data.map((d, i) => {
-      // 不使用缩放，直接使用原始尺寸
+      
       const source = this.sources[i % this.sources.length];
 
-      // 如果没有显式声明 type，则根据扩展名推断是否为视频
+      
       let inferredType = "image";
       if (!source.type && typeof source.src === "string") {
         const lower = source.src.toLowerCase();
@@ -278,7 +269,7 @@ export default class InfiniteGrid {
       }
 
       return {
-        type: source.type || inferredType, // 优先显式 type，其次按扩展名推断
+        type: source.type || inferredType, 
         src: resolveAssetSrc(source.src),
         caption: source.caption,
         x: d.x,
@@ -315,18 +306,18 @@ export default class InfiniteGrid {
           let modelInfo = null;
 
           if (base.type === "model") {
-            // model 类型：渲染 GLB 模型
+            
             modelInfo = this.createModelInItem(itemImage, base.src);
             this.modelItems.push(modelInfo);
           } else if (base.type === "video") {
-            // video 类型：仅展示首帧作为封面，点击后再播放
+            
             videoEl = document.createElement("video");
-            videoEl.src = base.src; // 已在 baseItems 中通过 resolveAssetSrc 处理
+            videoEl.src = base.src; 
             videoEl.autoplay = false;
             videoEl.loop = true;
-            videoEl.muted = true; // 静音，便于静默播放一帧
+            videoEl.muted = true; 
             videoEl.playsInline = true;
-            videoEl.preload = "auto"; // 改回 auto 以确保加载足够的数据
+            videoEl.preload = "auto"; 
             videoEl.classList.add("item-video");
 
             console.log(
@@ -336,21 +327,21 @@ export default class InfiniteGrid {
 
             itemImage.appendChild(videoEl);
 
-            // 加载完数据后，静默播放并立即暂停，以强制渲染首帧为封面
+            
             const showFirstFrame = () => {
               console.log(
                 "[InfiniteGrid] showFirstFrame called, readyState:",
                 videoEl.readyState
               );
 
-              // 确保视频有数据可以渲染
+              
               if (videoEl.readyState >= 2) {
-                // HAVE_CURRENT_DATA or higher
+                
                 console.log(
                   "[InfiniteGrid] Video ready, attempting to show first frame"
                 );
 
-                // 尝试播放并立即暂停，确保首帧渲染
+                
                 const playPromise = videoEl.play();
                 if (playPromise && typeof playPromise.then === "function") {
                   playPromise
@@ -358,7 +349,7 @@ export default class InfiniteGrid {
                       console.log(
                         "[InfiniteGrid] Video played successfully, pausing now"
                       );
-                      // 播放成功后立即暂停在第一帧
+                      
                       setTimeout(() => {
                         videoEl.pause();
                         try {
@@ -368,7 +359,7 @@ export default class InfiniteGrid {
                     })
                     .catch((err) => {
                       console.error("[InfiniteGrid] Video play failed:", err);
-                      // 播放被拦截，尝试直接设置帧
+                      
                       try {
                         videoEl.currentTime = 0.1;
                       } catch (_) {}
@@ -387,7 +378,7 @@ export default class InfiniteGrid {
               }
             };
 
-            // 监听错误事件
+            
             videoEl.addEventListener("error", (e) => {
               console.error("[InfiniteGrid] Video loading error:", {
                 src: base.src,
@@ -396,7 +387,7 @@ export default class InfiniteGrid {
               });
             });
 
-            // 使用多个事件确保能捕获到加载完成
+            
             videoEl.addEventListener(
               "loadedmetadata",
               () => {
@@ -431,7 +422,7 @@ export default class InfiniteGrid {
               { once: true }
             );
 
-            // 如果视频已经加载完成，立即执行
+            
             setTimeout(() => {
               if (videoEl.readyState >= 2) {
                 console.log(
@@ -441,53 +432,24 @@ export default class InfiniteGrid {
               }
             }, 100);
 
-            // 创建中心的播放按钮覆盖层
+            
             const playBtn = document.createElement("button");
             playBtn.className = "item-video-play";
             playBtn.type = "button";
             playBtn.innerHTML = "▶";
             itemImage.appendChild(playBtn);
 
-            // 点击按钮播放/暂停视频，并切换按钮可见性
-            // playBtn.addEventListener("click", (e) => {
-            //   e.stopPropagation();
-            //   if (videoEl.paused) {
-            //     videoEl.play().then(
-            //       () => {
-            //         playBtn.classList.add("is-hidden");
-            //       },
-            //       () => {
-            //         // 播放失败时保持按钮可见
-            //       }
-            //     );
-            //   } else {
-            //     videoEl.pause();
-            //     playBtn.classList.remove("is-hidden");
-            //   }
-            // });
+            
           } else {
-            // 默认：图片类型
+            
             img = new Image();
-            img.src = base.src; // 已在 baseItems 中通过 resolveAssetSrc 处理
+            img.src = base.src; 
             itemImage.appendChild(img);
           }
 
-          // const caption = document.createElement("small");
-          // caption.innerHTML = base.caption;
-          // const split = new SplitText(caption, {
-          //   type: "lines",
-          //   mask: "lines",
-          //   linesClass: "line",
-          // });
-          // split.lines.forEach((line, i) => {
-          //   line.style.transitionDelay = `${i * 0.15}s`;
-          //   line.parentElement.style.transitionDelay = `${i * 0.15}s`;
-          // });
-          // wrapper.appendChild(caption);
           this.$container.appendChild(el);
-          // this.observer.observe(caption);
 
-          // Store detail and caption data
+          
           const itemData = {
             el,
             container: itemImage,
@@ -511,7 +473,7 @@ export default class InfiniteGrid {
             type: base.type,
           };
 
-          // Add click event listener for each item - bind to itemImage instead of wrapper
+          
           itemImage.addEventListener("click", (e) => {
             e.stopPropagation();
             this.onItemClick(itemData);
@@ -536,7 +498,7 @@ export default class InfiniteGrid {
   }
 
   onWheel(e) {
-    // Prevent wheel scrolling during animation
+    
     if (this.isAnimating) {
       e.preventDefault();
       return;
@@ -548,7 +510,7 @@ export default class InfiniteGrid {
   }
 
   onMouseDown(e) {
-    // Prevent dragging during animation
+    
     if (this.isAnimating) {
       e.preventDefault();
       return;
@@ -570,9 +532,6 @@ export default class InfiniteGrid {
   }
 
   onMouseMove(e) {
-    // this.mouse.x.t = e.clientX / this.winW;
-    // this.mouse.y.t = e.clientY / this.winH;
-
     if (this.isDragging) {
       const dx = e.clientX - this.drag.startX;
       const dy = e.clientY - this.drag.startY;
@@ -625,17 +584,10 @@ export default class InfiniteGrid {
       const fx = item.x + scrollX + item.extraX + newX;
       const fy = item.y + scrollY + item.extraY + newY;
       item.el.style.transform = `translate(${fx}px, ${fy}px)`;
-      // 图片时可以加一点轻微的缩放/位移效果（如果需要）
-      // if (item.img) {
-      //   item.img.style.transform = `scale(${
-      //     1.02 + 0.08 * this.mouse.press.c * item.ease
-      //   }) translate(${-this.mouse.x.c * item.ease * 5}%, ${
-      //     -this.mouse.y.c * item.ease * 5
-      //   }%)`;
-      // }
+
     });
 
-    // 更新并渲染 3D 模型（自动旋转 & 透明背景）
+
     this.modelItems.forEach((m) => {
       if (m.controls) {
         m.controls.update();
@@ -700,7 +652,7 @@ export default class InfiniteGrid {
       width: 90%;
     `;
 
-    // Create item container (for cloned element) - reserve enough space
+
     this.detailItemContainer = document.createElement("div");
     this.detailItemContainer.className = "detail-item-container";
     this.detailItemContainer.style.cssText = `
@@ -712,7 +664,7 @@ export default class InfiniteGrid {
       align-items: center;
     `;
 
-    // Caption text - positioned next to item
+
     this.captionText = document.createElement("div");
     this.captionText.className = "caption-text";
     this.captionText.style.cssText = `
@@ -729,7 +681,7 @@ export default class InfiniteGrid {
     this.detailPanel.appendChild(this.detailText);
     this.detailPanel.appendChild(this.detailCenterContent);
 
-    // Create close button (initially hidden)
+  
     this.closeButton = document.createElement("button");
     this.closeButton.className = "detail-close-button";
     this.closeButton.innerHTML = "✕";
@@ -827,7 +779,7 @@ export default class InfiniteGrid {
       return;
     }
 
-    // Clone or move the element
+   
     let animatedElement;
     if (shouldClone) {
       animatedElement = elementToAnimate.cloneNode(true);
@@ -840,10 +792,10 @@ export default class InfiniteGrid {
       animatedElement.style.objectFit = "contain";
       document.body.appendChild(animatedElement);
     } else {
-      // For model, directly move the original canvas
+
       animatedElement = elementToAnimate;
 
-      // Store original styles to restore later
+
       this.originalCanvasStyles = {
         position: animatedElement.style.position,
         left: animatedElement.style.left,
@@ -863,18 +815,18 @@ export default class InfiniteGrid {
       document.body.appendChild(animatedElement);
     }
 
-    // Store reference
+
     this.activeItemClone = animatedElement;
     this.activeItemIsCloned = shouldClone;
 
-    // Hide original item
+
     itemData.wrapper.style.opacity = "0";
 
-    // Set detail panel content
+
     this.detailText.textContent = itemData.detail;
     this.captionText.innerHTML = itemData.caption;
 
-    // Split text for animation
+
     if (this.detailTextSplit) {
       this.detailTextSplit.revert();
     }
@@ -894,31 +846,30 @@ export default class InfiniteGrid {
       wordsClass: "word",
     });
 
-    // Calculate target position by temporarily moving panel to final position
-    // Save current panel position
+
     const currentPanelRight = this.detailPanel.style.right;
 
-    // Temporarily move panel to final position (without animation, off-screen)
+
     this.detailPanel.style.transition = "none";
     this.detailPanel.style.right = "0";
 
-    // Get the position of detail-item-container
+
     const containerRect = this.detailItemContainer.getBoundingClientRect();
     const targetX =
       containerRect.left + containerRect.width / 2 - elementRect.width / 2;
     const targetY =
       containerRect.top + containerRect.height / 2 - elementRect.height / 2;
 
-    // Move panel back to starting position
+
     this.detailPanel.style.right = currentPanelRight;
-    // Force reflow to ensure the change takes effect
+ 
     this.detailPanel.offsetHeight;
     this.detailPanel.style.transition = "";
 
-    // Create timeline for synchronized animations
+  
     const tl = gsap.timeline();
 
-    // Animate hero section moving left (pushed out)
+   
     tl.to(
       this.heroSection,
       {
@@ -929,7 +880,7 @@ export default class InfiniteGrid {
       0
     );
 
-    // Animate panel sliding in from right
+
     tl.to(
       this.detailPanel,
       {
@@ -940,7 +891,7 @@ export default class InfiniteGrid {
       0
     );
 
-    // Animate cloned element moving to pre-calculated target position
+    
     tl.to(
       animatedElement,
       {
@@ -950,28 +901,28 @@ export default class InfiniteGrid {
         duration: 2,
         ease: "power2.inOut",
         onComplete: () => {
-          // Move element to detail panel after animation
+          
           animatedElement.style.position = "relative";
           animatedElement.style.left = "auto";
           animatedElement.style.top = "auto";
           this.detailItemContainer.appendChild(animatedElement);
 
-          // Auto-play video if it's a video element
+          
           if (isVideoType && animatedElement.tagName === "VIDEO") {
             animatedElement.play().catch((err) => {
               console.log("Video autoplay failed:", err);
             });
           }
 
-          // Store text animations so we can kill them if closed early
+          
           this.textAnimations = gsap.timeline({
             onComplete: () => {
-              // Text animations complete, unlock
+              
               this.isAnimating = false;
             },
           });
 
-          // Animate detail text (top left) - character by character
+          
           gsap.set(this.detailText, { opacity: 1 });
           this.textAnimations.fromTo(
             this.detailTextSplit.chars,
@@ -989,7 +940,7 @@ export default class InfiniteGrid {
             0
           );
 
-          // Animate caption text (center) - line by line
+          
           gsap.set(this.captionText, { opacity: 1 });
           this.textAnimations.fromTo(
             this.captionTextSplit.lines,
@@ -1007,8 +958,8 @@ export default class InfiniteGrid {
             0
           );
 
-          // Show close button after animation if mouse is outside panel
-          // Use a mousemove event to get current mouse position since this.mouse tracking is disabled
+          
+          
           const checkAndShowCloseButton = (mouseX, mouseY) => {
             const panelRect = this.detailPanel.getBoundingClientRect();
 
@@ -1024,7 +975,7 @@ export default class InfiniteGrid {
               this.closeButton.style.left = `${mouseX - 40}px`;
               this.closeButton.style.top = `${mouseY - 40}px`;
 
-              // Add mouse tracking
+              
               if (!this.mouseMoveHandler) {
                 this.mouseMoveHandler = (event) => {
                   this.closeButton.style.left = `${event.clientX - 40}px`;
@@ -1035,7 +986,7 @@ export default class InfiniteGrid {
             }
           };
 
-          // Get current mouse position using a one-time event listener
+          
           const getMousePosition = new Promise((resolve) => {
             const handler = (e) => {
               document.removeEventListener("mousemove", handler);
@@ -1043,7 +994,7 @@ export default class InfiniteGrid {
             };
             document.addEventListener("mousemove", handler);
 
-            // Fallback: if no mouse movement within 100ms, check center of screen
+            
             setTimeout(() => {
               document.removeEventListener("mousemove", handler);
               resolve({ x: this.winW / 2, y: this.winH / 2 });
@@ -1062,13 +1013,13 @@ export default class InfiniteGrid {
   onPanelMouseLeave(e) {
     if (!this.isDetailOpen) return;
 
-    // Show close button and make it follow mouse
+    
     this.closeButton.style.display = "flex";
     this.closeButton.style.pointerEvents = "auto";
     this.closeButton.style.left = `${e.clientX - 40}px`;
     this.closeButton.style.top = `${e.clientY - 40}px`;
 
-    // Add mouse tracking if not already added
+    
     if (!this.mouseMoveHandler) {
       this.mouseMoveHandler = (event) => {
         this.closeButton.style.left = `${event.clientX - 40}px`;
@@ -1079,66 +1030,66 @@ export default class InfiniteGrid {
   }
 
   onCloseButtonClick() {
-    // Prevent closing during animation or if not open
+    
     if (!this.isDetailOpen || !this.activeItem || this.isAnimating) return;
 
     this.isAnimating = true;
     this.isDetailOpen = false;
 
-    // 当关闭详情时，恢复背景视频音量到30%
+    
     if (this.videoBg) {
       this.videoBg.volume = 0.3;
     }
 
-    // Kill any ongoing text animations
+    
     if (this.textAnimations) {
       this.textAnimations.kill();
       this.textAnimations = null;
     }
 
-    // Remove mouse move handler
+    
     if (this.mouseMoveHandler) {
       document.removeEventListener("mousemove", this.mouseMoveHandler);
       this.mouseMoveHandler = null;
     }
 
-    // Hide close button
+    
     this.closeButton.style.display = "none";
     this.closeButton.style.pointerEvents = "none";
 
-    // Animate text exit before moving elements back
+    
     const textExitTl = gsap.timeline({
       onComplete: () => {
-        // Move element back to body for animation after text is gone
+        
         if (this.activeItemClone.parentElement === this.detailItemContainer) {
-          // Clear all gsap transforms first to get clean positioning
+          
           gsap.set(this.activeItemClone, { clearProps: "transform" });
 
           const cloneRect = this.activeItemClone.getBoundingClientRect();
           this.activeItemClone.style.position = "fixed";
           this.activeItemClone.style.left = `${cloneRect.left}px`;
           this.activeItemClone.style.top = `${cloneRect.top}px`;
-          // Don't reset width/height as they are already set and getBoundingClientRect includes scale effect
+          
           document.body.appendChild(this.activeItemClone);
 
-          // Now set scale to 1.5 after element is repositioned
+          
           gsap.set(this.activeItemClone, { scale: 1.5 });
         }
 
-        // Start panel and item exit animation
+
         const tl = gsap.timeline({
           onComplete: () => {
-            // Show original item
+
             this.activeItem.wrapper.style.opacity = "1";
 
-            // Handle cleanup based on whether it's cloned or moved
+            
             if (this.activeItemIsCloned) {
-              // If it was cloned, just remove it
+              
               if (this.activeItemClone && this.activeItemClone.parentElement) {
                 this.activeItemClone.remove();
               }
             } else {
-              // If it was moved (model canvas), restore to original position
+              
               if (this.originalCanvasStyles && this.activeItemClone) {
                 this.activeItemClone.style.position =
                   this.originalCanvasStyles.position;
@@ -1152,7 +1103,7 @@ export default class InfiniteGrid {
                 this.activeItemClone.style.zIndex =
                   this.originalCanvasStyles.zIndex;
 
-                // Restore to original parent
+                
                 if (this.originalCanvasStyles.parent) {
                   this.originalCanvasStyles.parent.appendChild(
                     this.activeItemClone
@@ -1163,11 +1114,11 @@ export default class InfiniteGrid {
               }
             }
 
-            // Reset text opacity
+            
             this.detailText.style.opacity = "0";
             this.captionText.style.opacity = "0";
 
-            // Revert split text
+            
             if (this.detailTextSplit) {
               this.detailTextSplit.revert();
               this.detailTextSplit = null;
@@ -1177,18 +1128,18 @@ export default class InfiniteGrid {
               this.captionTextSplit = null;
             }
 
-            // Clear active item
+            
             this.activeItem = null;
             this.activeItemClone = null;
             this.activeItemOriginalState = null;
             this.activeItemIsCloned = null;
 
-            // Unlock animation after close is complete
+            
             this.isAnimating = false;
           },
         });
 
-        // Animate item back to original position
+        
         tl.to(
           this.activeItemClone,
           {
@@ -1201,7 +1152,7 @@ export default class InfiniteGrid {
           0
         );
 
-        // Animate hero section moving back to original position
+        
         tl.to(
           this.heroSection,
           {
@@ -1212,7 +1163,7 @@ export default class InfiniteGrid {
           0
         );
 
-        // Animate panel sliding out to right
+        
         tl.to(
           this.detailPanel,
           {
@@ -1225,7 +1176,7 @@ export default class InfiniteGrid {
       },
     });
 
-    // Animate detail text exit (characters fade out)
+    
     if (this.detailTextSplit && this.detailTextSplit.chars) {
       textExitTl.to(
         this.detailTextSplit.chars,
@@ -1240,7 +1191,7 @@ export default class InfiniteGrid {
       );
     }
 
-    // Animate caption text exit (lines fade out)
+    
     if (this.captionTextSplit && this.captionTextSplit.lines) {
       textExitTl.to(
         this.captionTextSplit.lines,
